@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doceria Delícias da Pri — Cardápio Digital</title>
+
+  <!-- Tipografia: Great Vibes apenas na marca principal; Poppins limpa e legível nos itens -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =======================================================================
+       VARIÁVEIS DE TEMA E ESTÉTICA DA DOCERIA DELÍCIAS DA PRI
+       ======================================================================= */
+    :root {
+      --bg-page: #FFF9FB;
+      --bg-card: #FFFFFF;
+      --pink-pastel: #FCE7F0;
+      --pink-soft: #F9D5E5;
+      --pink-berry: #D81B60;
+      --pink-berry-dark: #AD1457;
+      --bordo: #5D0E2B;
+      --yellow-price: #FFE600;
+      --text-main: #2D1620;
+      --text-muted: #6A4453;
+      --border-soft: #F3C6DA;
+      --danger: #B91C1C;
+      --shadow-sm: 0 4px 14px rgba(93, 14, 43, 0.06);
+      --shadow-md: 0 10px 28px rgba(93, 14, 43, 0.12);
+      --radius-card: 18px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      padding-bottom: 104px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    /* =======================================================================
+       CABEÇALHO PRINCIPAL
+       ======================================================================= */
+    .hero {
+      background: linear-gradient(135deg, var(--pink-pastel) 0%, #FFF3F8 55%, var(--pink-soft) 100%);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 28px 0 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bordo);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+    }
+
+    /* Fonte cursiva aplicada exclusivamente na marca principal do topo */
+    .brand-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 6.2vw, 3.8rem);
+      line-height: 1.05;
+      color: var(--pink-berry);
+      font-weight: 400;
+      text-shadow: 0 2px 10px rgba(216, 27, 96, 0.12);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bordo);
+      margin-top: 2px;
+    }
+
+    .social-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bordo);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .badge-pill:hover {
+      background: var(--pink-berry);
+      transform: translateY(-1px);
+    }
+
+    .badge-pill.light {
+      background: #FFFFFF;
+      color: var(--bordo);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .badge-pill.light:hover {
+      background: var(--pink-pastel);
+      color: var(--bordo);
+    }
+
+    .hero-note {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border-left: 4px solid var(--pink-berry);
+      border-top: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .hero-note strong {
+      color: var(--bordo);
+    }
+
+    /* =======================================================================
+       CONTROLES DE BUSCA E FILTRO DE CATEGORIAS
+       ======================================================================= */
+    .controls-bar {
+      margin: 22px auto 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 15px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-page);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--pink-berry);
+      background: #FFFFFF;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: var(--pink-pastel);
+      color: var(--bordo);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--bordo);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--pink-pastel);
+    }
+
+    .filter-btn.active {
+      background: var(--pink-berry);
+      border-color: var(--pink-berry);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(216, 27, 96, 0.22);
+    }
+
+    /* =======================================================================
+       CABEÇALHO DE SEÇÃO E GRADE DE PRODUTOS
+       ======================================================================= */
+    .section-heading {
+      margin: 22px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--pink-pastel);
+      padding-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--bordo);
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--bordo);
+      background: var(--pink-pastel);
+      border: 1px solid var(--border-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .product-card:hover:not(.unavailable) {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--pink-berry);
+    }
+
+    .product-card.unavailable {
+      opacity: 0.72;
+      background: #FDF7F9;
+    }
+
+    .card-media {
+      position: relative;
+      height: 185px;
+      background: var(--pink-pastel);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Fallback visual elegante com emoji e nome do doce quando a imagem local ainda não existe */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 14px;
+      text-align: center;
+      background: linear-gradient(145deg, var(--pink-pastel) 0%, #FFF2F8 60%, var(--pink-soft) 100%);
+      color: var(--bordo);
+    }
+
+    .img-placeholder .emoji-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .img-placeholder .sweet-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--bordo);
+      line-height: 1.25;
+    }
+
+    .img-placeholder .sweet-sub {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--yellow-price);
+      color: #231218;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 5px 12px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .status-badge.encomenda {
+      background: var(--bordo);
+      color: #FFFFFF;
+    }
+
+    .status-badge.esgotado {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-category {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pink-berry);
+    }
+
+    /* Fonte sans-serif limpa e legível nos títulos dos produtos */
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .encomenda-box {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--bordo);
+      background: var(--pink-pastel);
+      border: 1px solid var(--border-soft);
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+
+    .card-footer {
+      padding: 0 16px 16px;
+    }
+
+    .add-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--pink-berry);
+      color: #FFFFFF;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .add-btn:hover:not(:disabled) {
+      background: var(--pink-berry-dark);
+    }
+
+    .add-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .add-btn:disabled {
+      background: #E5D5DC;
+      color: #7A5C68;
+      cursor: not-allowed;
+    }
+
+    /* =======================================================================
+       RODAPÉ E FORMAS DE PAGAMENTO
+       ======================================================================= */
+    .footer-card {
+      margin-top: 32px;
+      background: var(--pink-pastel);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cards-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-chip {
+      background: #FFFFFF;
+      color: var(--bordo);
+      border: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    /* =======================================================================
+       BARRA FLUTUANTE INFERIOR DO CARRINHO
+       ======================================================================= */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bordo);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      box-shadow: 0 -6px 24px rgba(45, 22, 32, 0.22);
+      z-index: 40;
+    }
+
+    .cart-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-summary {
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+
+    .cart-summary strong {
+      color: var(--yellow-price);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .open-cart-btn {
+      background: var(--yellow-price);
+      color: #231218;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .open-cart-btn:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    /* =======================================================================
+       MODAL DO CARRINHO E ENVIO PARA WHATSAPP
+       ======================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 10, 17, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--pink-pastel);
+      padding-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--bordo);
+    }
+
+    .close-btn {
+      background: var(--pink-pastel);
+      border: none;
+      color: var(--bordo);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border-soft);
+      font-size: 0.88rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--pink-pastel);
+      color: var(--bordo);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-top: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--bordo);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--pink-berry);
+    }
+
+    .feedback-msg {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-msg.visible {
+      display: block;
+    }
+
+    .whatsapp-btn {
+      margin-top: 14px;
+      width: 100%;
+      background: #16A34A;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: #15803D;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: #FFFFFF;
+      border: 1.5px dashed var(--border-soft);
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <span class="brand-kicker">Doceria Artesanal</span>
+          <h1 class="brand-title">Delícias da Pri</h1>
+          <div class="brand-sub">Sobremesas &amp; Encomendas</div>
+        </div>
+        <div class="social-badges">
+          <a class="badge-pill light" href="https://instagram.com/delicias.da.prii7" target="_blank" rel="noopener noreferrer">
+            @delicias.da.prii7
+          </a>
+          <a class="badge-pill" href="https://wa.me/5581984960183" target="_blank" rel="noopener noreferrer">
+            WhatsApp (81) 98496-0183
+          </a>
+        </div>
+      </div>
+      <div class="hero-note">
+        Sobremesas cremosas e delícias <strong>feitas sob encomenda</strong>. Monte seu pedido e envie direto para o WhatsApp da <strong>Doceria Delícias da Pri</strong>.
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls-bar">
+      <div class="search-wrapper">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="text"
+          placeholder="Buscar mousse, pudim, delícia de abacaxi ou bolo de cenoura..."
+          aria-label="Buscar sobremesa, bolo ou encomenda"
+        />
+        <button id="clearSearchBtn" class="clear-search-btn" type="button" aria-label="Limpar busca">✕</button>
+      </div>
+
+      <div class="filter-row" id="categoryFilters" role="group" aria-label="Filtrar por categoria">
+        <button class="filter-btn active" data-cat="todas" type="button">Todas as Delícias</button>
+        <button class="filter-btn" data-cat="sobremesas" type="button">Sobremesas</button>
+        <button class="filter-btn" data-cat="encomenda" type="button">Sob Encomenda</button>
+      </div>
+    </div>
+
+    <div class="section-heading">
+      <h2 id="sectionTitle">Todas as Delícias</h2>
+      <span class="section-count" id="itemsCount">8 itens</span>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <footer class="footer-card">
+      <div>
+        <strong style="color: var(--bordo); font-size: 0.96rem;">Doceria Delícias da Pri — @delicias.da.prii7</strong>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">
+          Pedidos e encomendas pelo WhatsApp: (81) 98496-0183
+        </p>
+      </div>
+      <div class="cards-list" aria-label="Formas de pagamento aceitas">
+        <span class="card-chip">PIX / Dinheiro</span>
+        <span class="card-chip">VISA</span>
+        <span class="card-chip">Mastercard</span>
+        <span class="card-chip">Hipercard</span>
+        <span class="card-chip">Elo</span>
+        <span class="card-chip">American Express</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-bar-inner">
+      <div class="cart-summary">
+        <span id="cartQtyText">0 itens no carrinho</span> • <strong id="cartTotalText">R$ 0,00</strong>
+      </div>
+      <button class="open-cart-btn" id="openCartBtn" type="button">Ver Pedido</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="cartModalTitle">Seu Pedido — Doceria Delícias da Pri</h3>
+        <button class="close-btn" id="closeCartBtn" type="button" aria-label="Fechar carrinho">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div class="form-group">
+        <label for="customerName">Seu nome</label>
+        <input id="customerName" type="text" placeholder="Ex.: Ana Paula" />
+      </div>
+
+      <div class="form-group">
+        <label for="deliveryOption">Entrega ou Retirada</label>
+        <select id="deliveryOption">
+          <option value="Entrega">Entrega</option>
+          <option value="Retirada">Retirada no local</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="addressGroup">
+        <label for="customerAddress">Endereço de entrega</label>
+        <input id="customerAddress" type="text" placeholder="Rua, número, bairro e ponto de referência" />
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod">Forma de pagamento</label>
+        <select id="paymentMethod">
+          <option value="PIX">PIX</option>
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Cartão de Crédito / Débito">Cartão de Crédito / Débito</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="orderNotes">Observações</label>
+        <textarea id="orderNotes" rows="2" placeholder="Ex.: data/horário desejado para encomenda, troco, etc."></textarea>
+      </div>
+
+      <div id="modalFeedback" class="feedback-msg" role="alert"></div>
+
+      <button class="whatsapp-btn" id="sendWhatsAppBtn" type="button">
+        Enviar Pedido no WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ARRAY DE PRODUTOS — ALTERNE disponivel: true OU false FACILMENTE AQUI
+    // • disponivel: true  -> item disponível para adicionar ou encomendar
+    // • disponivel: false -> item exibido como "Em falta" e bloqueado no pedido
+    // • sobEncomenda: true -> destaca claramente que o item é feito sob encomenda
+    // • imagem -> caminho na pasta img/ (com fallback visual automático se ausente)
+    // =========================================================================
+    const PRODUTOS = [
+      {
+        id: "mousse-limao",
+        nome: "Mousse de limão",
+        categoria: "sobremesas",
+        categoriaLabel: "Sobremesas",
+        preco: 5.00,
+        precoTexto: "R$ 5,00",
+        sobEncomenda: false,
+        disponivel: true,
+        imagem: "img/mousse_limao.jpg",
+        emoji: "🍋",
+        descricao: "Sobremesa cremosa com combinação equilibrada entre a acidez refrescante do limão e a suavidade dos laticínios."
+      },
+      {
+        id: "mousse-maracuja",
+        nome: "Mousse de maracujá",
+        categoria: "sobremesas",
+        categoriaLabel: "Sobremesas",
+        preco: 5.00,
+        precoTexto: "R$ 5,00",
+        sobEncomenda: false,
+        disponivel: true,
+        imagem: "img/mousse_maracuja.jpg",
+        emoji: "🥭",
+        descricao: "O equilíbrio perfeito entre o azedinho marcante do maracujá e a cremosidade doce que você ama."
+      },
+      {
+        id: "pudim-tradicional",
+        nome: "Pudim tradicional",
+        categoria: "sobremesas",
+        categoriaLabel: "Sobremesas",
+        preco: 6.00,
+        precoTexto: "R$ 6,00",
+        sobEncomenda: false,
+        disponivel: true,
+        imagem: "img/pudim_tradicional.jpg",
+        emoji: "🍮",
+        descricao: "Pudim tradicional cremoso que derrete na boca, sem furinhos e com calda dourada de caramelo."
+      },
+      {
+        id: "delicia-abacaxi",
+        nome: "Delícia de abacaxi",
+        categoria: "sobremesas",
+        categoriaLabel: "Sobremesas",
+        preco: 7.00,
+        precoTexto: "R$ 7,00",
+        sobEncomenda: false,
+        disponivel: true,
+        imagem: "img/delicia_abacaxi.jpg",
+        emoji: "🍍",
+        descricao: "Clássico refrescante e cremoso com o toque tropical do abacaxi na medida certa."
+      },
+      {
+        id: "surpresa-de-uva",
+        nome: "Surpresa de uva",
+        categoria: "sobremesas",
+        categoriaLabel: "Sobremesas",
+        preco: 8.00,
+        precoTexto: "R$ 8,00",
+        sobEncomenda: false,
+        disponivel: true,
+        imagem: "img/surpresa_uva.jpg",
+        emoji: "🍇",
+        descricao: "Uvas frescas envoltas em creme suave e cobertura de chocolate para uma combinação irresistível."
+      },
+      {
+        id: "bolo-cenoura-550g",
+        nome: "Bolo de cenoura (550 g)",
+        categoria: "encomenda",
+        categoriaLabel: "Sob Encomenda",
+        preco: 20.00,
+        precoTexto: "R$ 20,00",
+        sobEncomenda: true,
+        disponivel: true,
+        imagem: "img/bolo_cenoura_550g.jpg",
+        emoji: "🥕",
+        descricao: "Bolo de cenoura (550 g) feito sob encomenda, fofinho e coberto com ganache cremosa de chocolate."
+      },
+      {
+        id: "delicia-abacaxi-kg",
+        nome: "Delícia de abacaxi (kg)",
+        categoria: "encomenda",
+        categoriaLabel: "Sob Encomenda",
+        preco: 60.00,
+        precoTexto: "R$ 60,00 kg",
+        sobEncomenda: true,
+        disponivel: true,
+        imagem: "img/delicia_abacaxi_kg.jpg",
+        emoji: "🍍",
+        descricao: "Delícia de abacaxi feita sob encomenda, ideal para festas, confraternizações e família."
+      },
+      {
+        id: "pudim-tradicional-kg",
+        nome: "Pudim tradicional (kg)",
+        categoria: "encomenda",
+        categoriaLabel: "Sob Encomenda",
+        preco: 55.00,
+        precoTexto: "R$ 55,00 kg",
+        sobEncomenda: true,
+        disponivel: true,
+        imagem: "img/pudim_tradicional_kg.jpg",
+        emoji: "🍮",
+        descricao: "Pudim tradicional feito sob encomenda, lisinho e cremoso com calda de caramelo."
+      }
+    ];
+
+    // =========================================================================
+    // DADOS DA LOJA E ESTADO DO CARRINHO
+    // =========================================================================
+    const WHATSAPP_PHONE = "5581984960183";
+    const STORE_NAME = "Doceria Delícias da Pri";
+    const STORE_INSTAGRAM = "@delicias.da.prii7";
+
+    let activeCategory = "todas";
+    const cart = {}; // { [id]: quantidade }
+
+    const productsGrid = document.getElementById("productsGrid");
+    const itemsCount = document.getElementById("itemsCount");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const cartQtyText = document.getElementById("cartQtyText");
+    const cartTotalText = document.getElementById("cartTotalText");
+    const cartModal = document.getElementById("cartModal");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const deliveryOption = document.getElementById("deliveryOption");
+    const addressGroup = document.getElementById("addressGroup");
+    const modalFeedback = document.getElementById("modalFeedback");
+    const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showFeedback(message) {
+      modalFeedback.textContent = message;
+      modalFeedback.classList.add("visible");
+    }
+
+    function hideFeedback() {
+      modalFeedback.textContent = "";
+      modalFeedback.classList.remove("visible");
+    }
+
+    // Exibe fallback visual com emoji e nome do doce quando a imagem local em img/ não existe
+    window.handleProductImageError = function(imgEl) {
+      if (!imgEl || !imgEl.parentElement) return;
+      imgEl.style.display = "none";
+      const fallbackEl = imgEl.parentElement.querySelector(".img-placeholder");
+      if (fallbackEl) {
+        fallbackEl.style.display = "flex";
+      }
+    };
+
+    function renderProducts() {
+      try {
+        const term = (searchInput.value || "").trim().toLowerCase();
+        clearSearchBtn.classList.toggle("visible", term.length > 0);
+
+        const filtered = PRODUTOS.filter((item) => {
+          const matchesCategory =
+            activeCategory === "todas" || item.categoria === activeCategory;
+          const matchesSearch =
+            !term ||
+            item.nome.toLowerCase().includes(term) ||
+            item.descricao.toLowerCase().includes(term) ||
+            item.categoriaLabel.toLowerCase().includes(term) ||
+            (item.sobEncomenda && "feito sob encomenda".includes(term));
+          return matchesCategory && matchesSearch;
+        });
+
+        const headingMap = {
+          todas: "Todas as Delícias",
+          sobremesas: "Sobremesas",
+          encomenda: "Sob Encomenda"
+        };
+
+        sectionTitle.textContent = headingMap[activeCategory] || "Todas as Delícias";
+        itemsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "itens"}`;
+
+        if (filtered.length === 0) {
+          productsGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              Nenhuma delícia encontrada com esse termo ou filtro.
+            </div>
+          `;
+          return;
+        }
+
+        productsGrid.innerHTML = filtered
+          .map((item) => {
+            const isAvailable = Boolean(item.disponivel);
+            const priceLabel = item.precoTexto || formatBRL(item.preco);
+
+            const statusBadge = !isAvailable
+              ? `<span class="status-badge esgotado">Em falta</span>`
+              : item.sobEncomenda
+                ? `<span class="status-badge encomenda">Sob encomenda</span>`
+                : "";
+
+            const encomendaNote = item.sobEncomenda
+              ? `<div class="encomenda-box">Feito sob encomenda • ${escapeHtml(priceLabel)}</div>`
+              : "";
+
+            const buttonText = !isAvailable
+              ? "Em falta no momento"
+              : item.sobEncomenda
+                ? "Adicionar encomenda"
+                : "Adicionar ao pedido";
+
+            return `
+              <article class="product-card ${!isAvailable ? "unavailable" : ""}">
+                <div class="card-media">
+                  <img
+                    src="${escapeHtml(item.imagem)}"
+                    alt="${escapeHtml(item.nome)}"
+                    loading="lazy"
+                    onerror="window.handleProductImageError(this)"
+                  />
+                  <div class="img-placeholder" style="display: none;">
+                    <div class="emoji-circle" aria-hidden="true">${escapeHtml(item.emoji || "🍰")}</div>
+                    <div class="sweet-name">${escapeHtml(item.nome)}</div>
+                    <div class="sweet-sub">${escapeHtml(priceLabel)}</div>
+                  </div>
+                  <span class="price-tag">${escapeHtml(priceLabel)}</span>
+                  ${statusBadge}
+                </div>
+
+                <div class="card-body">
+                  <div class="card-category">${escapeHtml(item.categoriaLabel)}</div>
+                  <h3 class="card-title">${escapeHtml(item.nome)}</h3>
+                  <p class="card-desc">${escapeHtml(item.descricao)}</p>
+                  ${encomendaNote}
+                </div>
+
+                <div class="card-footer">
+                  <button
+                    class="add-btn"
+                    type="button"
+                    ${!isAvailable ? "disabled" : `onclick="window.addItemToCart('${escapeHtml(item.id)}')"`}
+                  >
+                    ${escapeHtml(buttonText)}
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      } catch (err) {
+        productsGrid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            Não foi possível exibir os produtos agora. Recarregue a página.
+          </div>
+        `;
+      }
+    }
+
+    window.addItemToCart = function(productId) {
+      const product = PRODUTOS.find((p) => p.id === productId);
+      if (!product || !product.disponivel) return;
+
+      cart[productId] = (cart[productId] || 0) + 1;
+      hideFeedback();
+      updateCartSummary();
+      if (cartModal.classList.contains("open")) {
+        renderCartModal();
+      }
+    };
+
+    window.updateItemQty = function(productId, delta) {
+      if (!cart[productId]) return;
+      const nextQty = cart[productId] + delta;
+      if (nextQty <= 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = nextQty;
+      }
+      hideFeedback();
+      updateCartSummary();
+      renderCartModal();
+    };
+
+    function getValidCartEntries() {
+      return Object.entries(cart)
+        .map(([id, qty]) => {
+          const product = PRODUTOS.find((item) => item.id === id);
+          if (!product || !product.disponivel || qty <= 0) return null;
+          return { product, qty, subtotal: product.preco * qty };
+        })
+        .filter(Boolean);
+    }
+
+    function updateCartSummary() {
+      const entries = getValidCartEntries();
+      const totalQty = entries.reduce((sum, entry) => sum + entry.qty, 0);
+      const totalValue = entries.reduce((sum, entry) => sum + entry.subtotal, 0);
+
+      cartQtyText.textContent = `${totalQty} ${totalQty === 1 ? "item no carrinho" : "itens no carrinho"}`;
+      cartTotalText.textContent = formatBRL(totalValue);
+    }
+
+    function renderCartModal() {
+      const entries = getValidCartEntries();
+
+      if (entries.length === 0) {
+        cartItemsList.innerHTML = `
+          <div class="empty-state">
+            Seu carrinho está vazio no momento. Escolha uma delícia no cardápio!
+          </div>
+        `;
+        return;
+      }
+
+      const grandTotal = entries.reduce((sum, entry) => sum + entry.subtotal, 0);
+
+      cartItemsList.innerHTML = `
+        ${entries
+          .map(
+            ({ product, qty, subtotal }) => `
+              <div class="cart-item">
+                <div>
+                  <strong>${escapeHtml(product.nome)}</strong>
+                  ${product.sobEncomenda ? `<span style="color: var(--bordo); font-size: 0.78rem; font-weight: 600;"> • Feito sob encomenda</span>` : ""}
+                  <br />
+                  <span style="color: var(--text-muted); font-size: 0.8rem;">
+                    ${escapeHtml(product.precoTexto || formatBRL(product.preco))} • Subtotal: ${formatBRL(subtotal)}
+                  </span>
+                </div>
+                <div class="qty-controls">
+                  <button class="qty-btn" type="button" aria-label="Diminuir quantidade de ${escapeHtml(product.nome)}" onclick="window.updateItemQty('${escapeHtml(product.id)}', -1)">-</button>
+                  <span style="min-width: 22px; text-align: center; font-weight: 700;">${qty}</span>
+                  <button class="qty-btn" type="button" aria-label="Aumentar quantidade de ${escapeHtml(product.nome)}" onclick="window.updateItemQty('${escapeHtml(product.id)}', 1)">+</button>
+                </div>
+              </div>
+            `
+          )
+          .join("")}
+        <div style="margin-top: 12px; text-align: right; font-weight: 800; color: var(--bordo); font-size: 0.96rem;">
+          Total do pedido: ${formatBRL(grandTotal)}
+        </div>
+      `;
+    }
+
+    function openCartModal() {
+      hideFeedback();
+      renderCartModal();
+      cartModal.classList.add("open");
+    }
+
+    function closeCartModal() {
+      cartModal.classList.remove("open");
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderProducts();
+      searchInput.focus();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat || "todas";
+        renderProducts();
+      });
+    });
+
+    openCartBtn.addEventListener("click", openCartModal);
+    closeCartBtn.addEventListener("click", closeCartModal);
+
+    cartModal.addEventListener("click", (event) => {
+      if (event.target === cartModal) {
+        closeCartModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && cartModal.classList.contains("open")) {
+        closeCartModal();
+      }
+    });
+
+    deliveryOption.addEventListener("change", () => {
+      const isDelivery = deliveryOption.value === "Entrega";
+      addressGroup.style.display = isDelivery ? "block" : "none";
+      hideFeedback();
+    });
+
+    sendWhatsAppBtn.addEventListener("click", () => {
+      hideFeedback();
+
+      const entries = getValidCartEntries();
+      if (entries.length === 0) {
+        showFeedback("Adicione pelo menos um item disponível ao carrinho antes de enviar.");
+        return;
+      }
+
+      const customerName = document.getElementById("customerName").value.trim() || "Não informado";
+      const deliveryMode = deliveryOption.value;
+      const customerAddress = document.getElementById("customerAddress").value.trim();
+      const paymentMethod = document.getElementById("paymentMethod").value;
+      const orderNotes = document.getElementById("orderNotes").value.trim();
+
+      if (deliveryMode === "Entrega" && !customerAddress) {
+        showFeedback("Por favor, preencha o endereço de entrega ou selecione Retirada no local.");
+        document.getElementById("customerAddress").focus();
+        return;
+      }
+
+      const grandTotal = entries.reduce((sum, entry) => sum + entry.subtotal, 0);
+      const itemLines = entries.map(({ product, qty, subtotal }) => {
+        const tag = product.sobEncomenda ? " [FEITO SOB ENCOMENDA]" : "";
+        return `• ${qty}x ${product.nome}${tag} — ${formatBRL(subtotal)}`;
+      });
+
+      const message = [
+        `Olá, *${STORE_NAME}* (${STORE_INSTAGRAM})! Gostaria de fazer o seguinte pedido:`,
+        "",
+        ...itemLines,
+        "",
+        `*Total:* ${formatBRL(grandTotal)}`,
+        `*Cliente:* ${customerName}`,
+        `*Modalidade:* ${deliveryMode}`,
+        deliveryMode === "Entrega" ? `*Endereço:* ${customerAddress}` : null,
+        `*Pagamento:* ${paymentMethod}`,
+        orderNotes ? `*Observações:* ${orderNotes}` : null
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Renderização inicial
+    renderProducts();
+    updateCartSummary();
+  </script>
+</body>
+</html>
