@@ -371,21 +371,6 @@
       color: var(--text-muted);
     }
 
-    .price-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--yellow-price);
-      color: #231218;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 0.94rem;
-      padding: 5px 12px;
-      border-radius: 10px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
     .status-badge {
       position: absolute;
       top: 12px;
@@ -861,149 +846,145 @@
         Enviar Pedido no WhatsApp
       </button>
     </div>
-  </div>a
+  </div>
 
   <script>
     // =========================================================================
     // ARRAY DE PRODUTOS — ALTERNE disponivel: true OU false FACILMENTE AQUI
-    // • disponivel: true  -> item disponível para adicionar ou encomendar
-    // • disponivel: false -> item exibido como "Em falta" e bloqueado no pedido
-    // • sobEncomenda: true -> destaca claramente que o item é feito sob encomenda
-    // • imagem -> URL completa da pasta imagem/ no GitHub Pages
     // =========================================================================
+    const STORE_NAME = "Doceria Delícias da Pri";
+    const STORE_INSTAGRAM = "@delicias.da.prii7";
+    const WHATSAPP_PHONE = "5581984960183";
+
     const PRODUTOS = [
       {
         id: "mousse-limao",
         nome: "Mousse de limão",
         categoria: "sobremesas",
         categoriaLabel: "Sobremesas",
-        preco: 5.00,
+        preco: 5.0,
         precoTexto: "R$ 5,00",
-        sobEncomenda: false,
-        disponivel: true,
-        imagem: "/imagem/mousse_limao.jpeg",
+        descricao: "Sobremesa cremosa com combinação equilibrada entre a acidez refrescante do limão e a suavidade dos laticínios.",
+        imagem: "img/mousse_limao.jpeg",
         emoji: "🍋",
-        descricao: "Sobremesa cremosa com combinação equilibrada entre a acidez refrescante do limão e a suavidade dos laticínios."
+        disponivel: true,
+        sobEncomenda: false
       },
       {
         id: "mousse-maracuja",
         nome: "Mousse de maracujá",
         categoria: "sobremesas",
         categoriaLabel: "Sobremesas",
-        preco: 5.00,
+        preco: 5.0,
         precoTexto: "R$ 5,00",
-        sobEncomenda: false,
-        disponivel: true,
-        imagem: "https://delicias-da-prii.github.io/delicias-da-prii/imagem/mousse_maracuja.jpeg.jpeg",
+        descricao: "O equilíbrio perfeito entre o azedinho marcante do maracujá e a cremosidade doce que você ama.",
+        imagem: "imagens/mousse_maracuja.jpeg",
         emoji: "🥭",
-        descricao: "O equilíbrio perfeito entre o azedinho marcante do maracujá e a cremosidade doce que você ama."
+        disponivel: true,
+        sobEncomenda: false
       },
       {
         id: "pudim-tradicional",
         nome: "Pudim tradicional",
         categoria: "sobremesas",
         categoriaLabel: "Sobremesas",
-        preco: 6.00,
+        preco: 6.0,
         precoTexto: "R$ 6,00",
-        sobEncomenda: false,
-        disponivel: true,
-        imagem: "https://delicias-da-prii.github.io/delicias-da-prii/imagem/pudim.jpeg.jpeg",
+        descricao: "Pudim tradicional cremoso que derrete na boca, sem furinhos e com calda dourada de caramelo.",
+        imagem: "imagens/pudim.jpeg",
         emoji: "🍮",
-        descricao: "Pudim tradicional cremoso que derrete na boca, sem furinhos e com calda dourada de caramelo."
+        disponivel: true,
+        sobEncomenda: false
       },
       {
         id: "delicia-abacaxi",
         nome: "Delícia de abacaxi",
         categoria: "sobremesas",
         categoriaLabel: "Sobremesas",
-        preco: 7.00,
-        precoTexto: "R$ 7,00",
-        sobEncomenda: false,
-        disponivel: true,
-        imagem: "https://delicias-da-prii.github.io/delicias-da-prii/imagem/delicia_abacaxi.jpeg.jpeg",
+        preco: 6.0,
+        precoTexto: "R$ 6,00",
+        descricao: "Sobremesa gelada em camadas suaves de creme doce, pedaços de abacaxi cozido e cobertura leve.",
+        imagem: "img/delicia_abacaxi.jpeg",
         emoji: "🍍",
-        descricao: "Clássico refrescante e cremoso com o toque tropical do abacaxi na medida certa."
+        disponivel: true,
+        sobEncomenda: false
       },
       {
-        id: "surpresa-de-uva",
+        id: "surpresa-uva",
         nome: "Surpresa de uva",
         categoria: "sobremesas",
         categoriaLabel: "Sobremesas",
-        preco: 8.00,
-        precoTexto: "R$ 8,00",
-        sobEncomenda: false,
-        disponivel: true,
-        imagem: "https://delicias-da-prii.github.io/delicias-da-prii/imagem/surpresa_uva.jpeg.jpeg",
+        preco: 7.0,
+        precoTexto: "R$ 7,00",
+        descricao: "Uvas frescas envoltas em creme suave e cobertura cremosa de chocolate em camadas irresistíveis.",
+        imagem: "img/surpresa_uva.jpeg",
         emoji: "🍇",
-        descricao: "Uvas frescas envoltas em creme suave e cobertura de chocolate para uma combinação irresistível."
+        disponivel: true,
+        sobEncomenda: false
       },
       {
-        id: "bolo-cenoura-550g",
-        nome: "Bolo de cenoura (550 g)",
+        id: "bolo-cenoura-encomenda",
+        nome: "Bolo de cenoura com cobertura de chocolate",
         categoria: "encomenda",
         categoriaLabel: "Sob Encomenda",
-        preco: 20.00,
-        precoTexto: "R$ 20,00",
-        sobEncomenda: true,
-        disponivel: true,
-        imagem: "https://delicias-da-prii.github.io/delicias-da-prii/imagem/bolo_cenoura.jpeg.jpeg",
+        preco: 35.0,
+        precoTexto: "R$ 35,00 (Feito sob encomenda)",
+        descricao: "Massa fofinha de cenoura feita na hora com cobertura generosa de brigadeiro cremoso de chocolate.",
+        imagem: "imagens/bolo_cenoura.jpeg",
         emoji: "🥕",
-        descricao: "Bolo de cenoura (550 g) feito sob encomenda, fofinho e coberto com ganache cremosa de chocolate."
+        disponivel: true,
+        sobEncomenda: true
       },
       {
-        id: "delicia-abacaxi-kg",
-        nome: "Delícia de abacaxi (kg)",
+        id: "delicia-abacaxi-encomenda",
+        nome: "Delícia de abacaxi (Travessa)",
         categoria: "encomenda",
         categoriaLabel: "Sob Encomenda",
-        preco: 60.00,
-        precoTexto: "R$ 60,00 kg",
-        sobEncomenda: true,
-        disponivel: true,
-        imagem: "https://delicias-da-prii.github.io/delicias-da-prii/imagem/delicia_abacaxi-encomenda.jpeg.jpeg",
+        preco: 35.0,
+        precoTexto: "R$ 35,00 (Feito sob encomenda)",
+        descricao: "Versão família em travessa com camadas fartas de creme artesanal, abacaxi caramelizado e cobertura aerada.",
+        imagem: "imagens/delicia_abacaxi-encomenda.jpeg",
         emoji: "🍍",
-        descricao: "Delícia de abacaxi feita sob encomenda, ideal para festas, confraternizações e família."
+        disponivel: true,
+        sobEncomenda: true
       },
       {
-        id: "pudim-tradicional-kg",
-        nome: "Pudim tradicional (kg)",
+        id: "pudim-encomenda",
+        nome: "Pudim tradicional (Inteiro)",
         categoria: "encomenda",
         categoriaLabel: "Sob Encomenda",
-        preco: 55.00,
-        precoTexto: "R$ 55,00 kg",
-        sobEncomenda: true,
-        disponivel: true,
-        imagem: "https://delicias-da-prii.github.io/delicias-da-prii/imagem/pudim_encomenda.jpeg.jpeg",
+        preco: 35.0,
+        precoTexto: "R$ 35,00 (Feito sob encomenda)",
+        descricao: "Pudim inteiro artesanal, liso e super cremoso com calda brilhante de caramelo, ideal para compartilhar.",
+        imagem: "imagens/pudim_encomenda.jpeg",
         emoji: "🍮",
-        descricao: "Pudim tradicional feito sob encomenda, lisinho e cremoso com calda de caramelo."
+        disponivel: true,
+        sobEncomenda: true
       }
     ];
 
     // =========================================================================
-    // DADOS DA LOJA E ESTADO DO CARRINHO
+    // ESTADO DA APLICAÇÃO
     // =========================================================================
-    const WHATSAPP_PHONE = "5581984960183";
-    const STORE_NAME = "Doceria Delícias da Pri";
-    const STORE_INSTAGRAM = "@delicias.da.prii7";
-
     let activeCategory = "todas";
-    const cart = {}; // { [id]: quantidade }
+    const cart = {};
 
     const productsGrid = document.getElementById("productsGrid");
-    const itemsCount = document.getElementById("itemsCount");
-    const sectionTitle = document.getElementById("sectionTitle");
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const filterButtons = document.querySelectorAll(".filter-btn");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const itemsCount = document.getElementById("itemsCount");
     const cartQtyText = document.getElementById("cartQtyText");
     const cartTotalText = document.getElementById("cartTotalText");
-    const cartModal = document.getElementById("cartModal");
     const openCartBtn = document.getElementById("openCartBtn");
     const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartModal = document.getElementById("cartModal");
     const cartItemsList = document.getElementById("cartItemsList");
     const deliveryOption = document.getElementById("deliveryOption");
     const addressGroup = document.getElementById("addressGroup");
-    const modalFeedback = document.getElementById("modalFeedback");
     const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+    const modalFeedback = document.getElementById("modalFeedback");
 
     function formatBRL(value) {
       return Number(value || 0).toLocaleString("pt-BR", {
@@ -1013,7 +994,7 @@
     }
 
     function escapeHtml(text) {
-      return String(text ?? "")
+      return String(text || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1031,46 +1012,69 @@
       modalFeedback.classList.remove("visible");
     }
 
-    // Exibe fallback visual com emoji e nome do doce quando a imagem local em img/ não existe
+    // Tenta automaticamente variações comuns (.jpg, _encomenda, etc.) antes de mostrar o emoji
     window.handleProductImageError = function(imgEl) {
-      if (!imgEl || !imgEl.parentElement) return;
+      const currentSrc = imgEl.getAttribute("src") || "";
+      const tried = Number(imgEl.dataset.tried || "0");
+
+      if (tried === 0 && currentSrc.endsWith(".jpeg")) {
+        imgEl.dataset.tried = "1";
+        imgEl.src = currentSrc.replace(/\.jpeg$/, ".jpg");
+        return;
+      }
+
+      if (tried <= 1 && currentSrc.includes("-encomenda")) {
+        imgEl.dataset.tried = "2";
+        imgEl.src = currentSrc.replace("-encomenda", "_encomenda").replace(/\.jpg$/, ".jpeg");
+        return;
+      }
+
+      if (tried <= 2 && currentSrc.includes("_encomenda") && currentSrc.endsWith(".jpeg")) {
+        imgEl.dataset.tried = "3";
+        imgEl.src = currentSrc.replace(/\.jpeg$/, ".jpg");
+        return;
+      }
+
       imgEl.style.display = "none";
-      const fallbackEl = imgEl.parentElement.querySelector(".img-placeholder");
-      if (fallbackEl) {
-        fallbackEl.style.display = "flex";
+      const placeholder = imgEl.nextElementSibling;
+      if (placeholder) {
+        placeholder.style.display = "flex";
       }
     };
 
     function renderProducts() {
       try {
-        const term = (searchInput.value || "").trim().toLowerCase();
-        clearSearchBtn.classList.toggle("visible", term.length > 0);
+        const query = searchInput.value.trim().toLowerCase();
+        clearSearchBtn.classList.toggle("visible", query.length > 0);
 
         const filtered = PRODUTOS.filter((item) => {
-          const matchesCategory =
-            activeCategory === "todas" || item.categoria === activeCategory;
+          const matchesCat =
+            activeCategory === "todas" ||
+            (activeCategory === "encomenda" && item.sobEncomenda) ||
+            item.categoria === activeCategory;
+
           const matchesSearch =
-            !term ||
-            item.nome.toLowerCase().includes(term) ||
-            item.descricao.toLowerCase().includes(term) ||
-            item.categoriaLabel.toLowerCase().includes(term) ||
-            (item.sobEncomenda && "feito sob encomenda".includes(term));
-          return matchesCategory && matchesSearch;
+            !query ||
+            item.nome.toLowerCase().includes(query) ||
+            item.descricao.toLowerCase().includes(query) ||
+            item.categoriaLabel.toLowerCase().includes(query);
+
+          return matchesCat && matchesSearch;
         });
 
-        const headingMap = {
+        const categoryTitles = {
           todas: "Todas as Delícias",
           sobremesas: "Sobremesas",
           encomenda: "Sob Encomenda"
         };
 
-        sectionTitle.textContent = headingMap[activeCategory] || "Todas as Delícias";
+        sectionTitle.textContent = categoryTitles[activeCategory] || "Todas as Delícias";
         itemsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "itens"}`;
 
         if (filtered.length === 0) {
           productsGrid.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1;">
-              Nenhuma delícia encontrada com esse termo ou filtro.
+              Nenhuma delícia encontrada com esse filtro. Tente limpar a busca para ver todo o cardápio.
             </div>
           `;
           return;
@@ -1082,9 +1086,9 @@
             const priceLabel = item.precoTexto || formatBRL(item.preco);
 
             const statusBadge = !isAvailable
-              ? `<span class="status-badge esgotado">Em falta</span>`
+              ? `<span class="status-badge esgotado">Indisponível</span>`
               : item.sobEncomenda
-                ? `<span class="status-badge encomenda">Sob encomenda</span>`
+                ? `<span class="status-badge encomenda">Sob Encomenda</span>`
                 : "";
 
             const encomendaNote = item.sobEncomenda
@@ -1094,7 +1098,7 @@
             const buttonText = !isAvailable
               ? "Em falta no momento"
               : item.sobEncomenda
-                ? "Adicionar encomenda"
+                ? "Encomendar"
                 : "Adicionar ao pedido";
 
             return `
@@ -1111,7 +1115,6 @@
                     <div class="sweet-name">${escapeHtml(item.nome)}</div>
                     <div class="sweet-sub">${escapeHtml(priceLabel)}</div>
                   </div>
-                  <span class="price-tag">${escapeHtml(priceLabel)}</span>
                   ${statusBadge}
                 </div>
 
