@@ -948,17 +948,24 @@
     window.handleProductImageError = function (imgEl) {
       const currentSrc = imgEl.getAttribute("src") || "";
       const tried = Number(imgEl.dataset.tried || "0");
-      const fileName = currentSrc.split("/").pop();
+      const fileName = currentSrc.split("/").pop() || "";
+      const baseName = fileName.replace(/\.(jpeg|jpg|png|webp)$/i, "");
 
-      if (tried === 0 && fileName) {
+      if (tried === 0 && baseName) {
         imgEl.dataset.tried = "1";
-        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${fileName}`;
+        imgEl.src = `img/${baseName}.png`;
         return;
       }
 
-      if (tried === 1 && fileName) {
+      if (tried === 1 && baseName) {
         imgEl.dataset.tried = "2";
-        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/principal/img/${fileName}`;
+        imgEl.src = `img/${baseName}.jpeg`;
+        return;
+      }
+
+      if (tried === 2 && fileName) {
+        imgEl.dataset.tried = "3";
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${fileName}`;
         return;
       }
 
@@ -1101,7 +1108,7 @@
       },
       {
         id: "bolo-milho-encomenda",
-        nome: "Bolo de milho",
+        nome: "Bolo de milho (700g)",
         categoria: "encomenda",
         categoriaLabel: "Sob Encomenda",
         preco: 20.0,
