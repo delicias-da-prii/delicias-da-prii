@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Doceria Delícias da Pri — Cardápio Digital</title>
-a
+
   <!-- Tipografia: Great Vibes apenas na marca principal; Poppins limpa e legível nos itens -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -428,6 +428,7 @@ a
       font-family: 'Poppins', sans-serif;
       font-size: 0.86rem;
       color: var(--text-muted);
+      white-space: pre-line;
       flex: 1;
     }
 
@@ -944,29 +945,15 @@ a
   </div>
 
   <script>
-    // Funções de fallback de imagem definidas no início para evitar erros durante o carregamento
+    // Funções de fallback de imagem sem loops e com exibição do caminho esperado se não encontrado
     window.handleProductImageError = function (imgEl) {
       const currentSrc = imgEl.getAttribute("src") || "";
       const tried = Number(imgEl.dataset.tried || "0");
       const fileName = currentSrc.split("/").pop() || "";
-      const baseName = fileName.replace(/\.(jpeg|jpg|png|webp)$/i, "");
-      const isPng = /\.png$/i.test(fileName);
 
-      if (tried === 0 && baseName) {
+      if (tried === 0 && fileName) {
         imgEl.dataset.tried = "1";
-        imgEl.src = isPng ? `img/${baseName}.jpeg` : `img/${baseName}.png`;
-        return;
-      }
-
-      if (tried === 1 && baseName) {
-        imgEl.dataset.tried = "2";
-        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${baseName}.png`;
-        return;
-      }
-
-      if (tried === 2 && baseName) {
-        imgEl.dataset.tried = "3";
-        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${baseName}.jpeg`;
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${fileName}`;
         return;
       }
 
@@ -981,17 +968,10 @@ a
       const currentSrc = imgEl.getAttribute("src") || "";
       const tried = Number(imgEl.dataset.tried || "0");
       const fileName = currentSrc.split("/").pop() || "";
-      const baseName = fileName.replace(/\.(jpeg|jpg|png|webp)$/i, "");
 
-      if (tried === 0 && baseName) {
+      if (tried === 0 && fileName) {
         imgEl.dataset.tried = "1";
-        imgEl.src = `img/${baseName}.png`;
-        return;
-      }
-
-      if (tried === 1 && baseName) {
-        imgEl.dataset.tried = "2";
-        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${baseName}.jpeg`;
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${fileName}`;
         return;
       }
 
@@ -1077,12 +1057,12 @@ a
       },
       {
         id: "bolo-cenoura-encomenda",
-        nome: "Bolo de cenoura",
+        nome: "Bolo de cenoura (550g)",
         categoria: "encomenda",
         categoriaLabel: "Sob Encomenda",
         preco: 20.0,
         precoTexto: "R$ 20,00",
-        descricao: "Massa fofinha de cenoura feita na hora (550g).",
+        descricao: "🥕 Massa: fofinha e úmida\n🥛 Zero lactose\n💛 Saboroso\n🏠 Feito na hora\n✨ Sem conservantes",
         imagem: "img/bolo_cenouraatt.jpeg",
         emoji: "🥕",
         disponivel: true,
@@ -1116,12 +1096,12 @@ a
       },
       {
         id: "bolo-milho-encomenda",
-        nome: "Bolo de milho",
+        nome: "Bolo de milho (700g)",
         categoria: "encomenda",
         categoriaLabel: "Sob Encomenda",
         preco: 20.0,
         precoTexto: "R$ 20,00",
-        descricao: "Bolo de milho caseiro (700g) super fofinho e saboroso, feito sob encomenda.",
+        descricao: "🌽 Massa: fofinha e úmida\n🌾 Zero glúten\n💛 Saboroso\n🏠 Feito na hora\n✨ Sem conservantes",
         imagem: "img/bolo_milho.png",
         emoji: "🌽",
         disponivel: true,
@@ -1242,6 +1222,7 @@ a
                     <div class="img-placeholder" style="display: none;">
                       <div class="emoji-circle">${item.emoji}</div>
                       <span class="sweet-name">${escapeHtml(item.nome)}</span>
+                      <span style="font-size: 0.7rem; color: var(--text-muted);">${escapeHtml(item.imagem)}</span>
                     </div>
                     ${badgeHtml}
                   </div>
