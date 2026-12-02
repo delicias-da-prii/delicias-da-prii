@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Doceria Delícias da Pri — Cardápio Digital</title>
-
+a
   <!-- Tipografia: Great Vibes apenas na marca principal; Poppins limpa e legível nos itens -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -950,22 +950,23 @@
       const tried = Number(imgEl.dataset.tried || "0");
       const fileName = currentSrc.split("/").pop() || "";
       const baseName = fileName.replace(/\.(jpeg|jpg|png|webp)$/i, "");
+      const isPng = /\.png$/i.test(fileName);
 
       if (tried === 0 && baseName) {
         imgEl.dataset.tried = "1";
-        imgEl.src = `img/${baseName}.png`;
+        imgEl.src = isPng ? `img/${baseName}.jpeg` : `img/${baseName}.png`;
         return;
       }
 
       if (tried === 1 && baseName) {
         imgEl.dataset.tried = "2";
-        imgEl.src = `img/${baseName}.jpeg`;
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${baseName}.png`;
         return;
       }
 
-      if (tried === 2 && fileName) {
+      if (tried === 2 && baseName) {
         imgEl.dataset.tried = "3";
-        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${fileName}`;
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${baseName}.jpeg`;
         return;
       }
 
@@ -979,11 +980,18 @@
     window.handleFeedbackImageError = function (imgEl) {
       const currentSrc = imgEl.getAttribute("src") || "";
       const tried = Number(imgEl.dataset.tried || "0");
-      const fileName = currentSrc.split("/").pop();
+      const fileName = currentSrc.split("/").pop() || "";
+      const baseName = fileName.replace(/\.(jpeg|jpg|png|webp)$/i, "");
 
-      if (tried === 0 && fileName) {
+      if (tried === 0 && baseName) {
         imgEl.dataset.tried = "1";
-        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${fileName}`;
+        imgEl.src = `img/${baseName}.png`;
+        return;
+      }
+
+      if (tried === 1 && baseName) {
+        imgEl.dataset.tried = "2";
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${baseName}.jpeg`;
         return;
       }
 
