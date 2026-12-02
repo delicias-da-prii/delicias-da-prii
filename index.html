@@ -1012,26 +1012,21 @@
       modalFeedback.classList.remove("visible");
     }
 
-    // Tenta automaticamente variações comuns (.jpg, _encomenda, etc.) antes de mostrar o emoji
+    // Carrega a imagem em img/*.jpeg e faz fallback direto para o servidor Raw do GitHub (sem atraso de cache)
     window.handleProductImageError = function(imgEl) {
       const currentSrc = imgEl.getAttribute("src") || "";
       const tried = Number(imgEl.dataset.tried || "0");
+      const fileName = currentSrc.split("/").pop();
 
-      if (tried === 0 && currentSrc.endsWith(".jpeg")) {
+      if (tried === 0 && fileName) {
         imgEl.dataset.tried = "1";
-        imgEl.src = currentSrc.replace(/\.jpeg$/, ".jpg");
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/main/img/${fileName}`;
         return;
       }
 
-      if (tried <= 1 && currentSrc.includes("-encomenda")) {
+      if (tried === 1 && fileName) {
         imgEl.dataset.tried = "2";
-        imgEl.src = currentSrc.replace("-encomenda", "_encomenda").replace(/\.jpg$/, ".jpeg");
-        return;
-      }
-
-      if (tried <= 2 && currentSrc.includes("_encomenda") && currentSrc.endsWith(".jpeg")) {
-        imgEl.dataset.tried = "3";
-        imgEl.src = currentSrc.replace(/\.jpeg$/, ".jpg");
+        imgEl.src = `https://raw.githubusercontent.com/delicias-da-prii/delicias-da-prii/principal/img/${fileName}`;
         return;
       }
 
